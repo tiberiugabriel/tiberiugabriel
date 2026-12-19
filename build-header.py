@@ -5,7 +5,9 @@ Writes assets/header-dark.svg and assets/header-light.svg next to this file.
 GitHub renders SVG through <img>: CSS animations work, scripts do not.
 """
 
+import hashlib
 import math
+import re
 import random
 from pathlib import Path
 from xml.sax.saxutils import escape
@@ -193,4 +195,13 @@ if __name__ == "__main__":
         (out / f"header-{name}.svg").write_text(build(name))
         for slug, label, value, seed in LINKS:
             (out / f"link-{slug}-{name}.svg").write_text(build_link(name, label, value, seed))
+    # GitHub and browsers cache images by URL: stamp each asset URL in the
+    # README with a content hash so a rebuilt SVG shows up right away.
+    readme = HERE / "README.md"
+    text = re.sub(
+        r"\./(assets/[\w-]+\.svg)(\?v=\w+)?",
+        lambda m: f"./{m.group(1)}?v={hashlib.sha1((HERE / m.group(1)).read_bytes()).hexdigest()[:8]}",
+        readme.read_text(),
+    )
+    readme.write_text(text)
     print("ok")
