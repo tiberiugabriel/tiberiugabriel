@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="330" viewBox="0 0 900 330" role="img" aria-label="Tiberiu Gabriel, full-stack developer. Next.js, React, Astro, WordPress. Claude as development partner.">
+<style>
+text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre}
+.a{fill:#1f9d68} .f{fill:#131413} .m{fill:#5d626b}
+.r{opacity:0;animation:in .5s ease-out forwards}
+.fd{opacity:0;animation:fd 1.2s ease-out forwards}
+.scan{animation:scan 7s 2s ease-in-out infinite}
+.cur{animation:blink 1s steps(1) infinite}
+@keyframes in{from{opacity:0;transform:translateX(-6px)}to{opacity:1;transform:none}}
+@keyframes fd{to{opacity:var(--o)}}
+@keyframes scan{0%{transform:translateX(0);opacity:0}10%{opacity:1}70%{opacity:1}80%,100%{transform:translateX(440px);opacity:0}}
+@keyframes blink{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.r{animation:none;opacity:1}.fd{animation:none;opacity:var(--o)}.scan,.cur{animation:none}.scan{opacity:0}}
+</style>
+<defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#f7f5ef" stop-opacity="0"/><stop offset=".5" stop-color="#1f9d68" stop-opacity=".22"/><stop offset="1" stop-color="#f7f5ef" stop-opacity="0"/></linearGradient><clipPath id="card"><rect width="900" height="330" rx="14"/></clipPath></defs>
+<rect width="900" height="330" rx="14" fill="#f7f5ef" stroke="#e2ded3"/>
+<g clip-path="url(#card)">
+<g class="a" font-size="12">
+<text class="fd" style="--o:0.7;animation-delay:0.30s" x="520" y="39.0"></text>
+<text class="fd" style="--o:0.7;animation-delay:0.34s" x="520" y="51.6">             ...</text>
+<text class="fd" style="--o:0.7;animation-delay:0.38s" x="520" y="64.2">           ........    .......:..........</text>
+<text class="fd" style="--o:0.7;animation-delay:0.42s" x="520" y="76.8">        ......:::.......::..:::::::::::::...</text>
+<text class="fd" style="--o:0.7;animation-delay:0.46s" x="520" y="89.4">     ...:::....:.......:::::::----------::::</text>
+<text class="fd" style="--o:0.7;animation-delay:0.50s" x="520" y="102.0">     ..::-:......:::...:::::::---=====------</text>
+<text class="fd" style="--o:0.7;animation-delay:0.54s" x="520" y="114.6">    ...::-::....::::::::-------==++++==-----</text>
+<text class="fd" style="--o:0.7;animation-delay:0.58s" x="520" y="127.2">    ...:::::::..:--===--------==+***+++=====</text>
+<text class="fd" style="--o:0.7;animation-delay:0.62s" x="520" y="139.8">     ...::::::::-==++++=-------=+****++=====</text>
+<text class="fd" style="--o:0.7;animation-delay:0.66s" x="520" y="152.4">     ......:::---==++*+=-------==++++++=++*+</text>
+<text class="fd" style="--o:0.7;animation-delay:0.70s" x="520" y="165.0">     .... ..:--====++*+=------====++++==+***</text>
+<text class="fd" style="--o:0.7;animation-delay:0.74s" x="520" y="177.6">     ......::--====+***+--------==++++==+***</text>
+<text class="fd" style="--o:0.7;animation-delay:0.78s" x="520" y="190.2">     ....::::---==+**#*+===--:::==++++==++**</text>
+<text class="fd" style="--o:0.7;animation-delay:0.82s" x="520" y="202.8">    ....:::::----=++**++===--:::-=======++**</text>
+<text class="fd" style="--o:0.7;animation-delay:0.86s" x="520" y="215.4">   .......::::-----=====----::::-----==++**+</text>
+<text class="fd" style="--o:0.7;animation-delay:0.90s" x="520" y="228.0">   ........:::---:::----::::::::------=+++++</text>
+<text class="fd" style="--o:0.7;animation-delay:0.94s" x="520" y="240.6">    .........::-::::-----::::::::-:::--=====</text>
+<text class="fd" style="--o:0.7;animation-delay:0.98s" x="520" y="253.2">       ...:..::::::::---:---:::::::::::::::-</text>
+<text class="fd" style="--o:0.7;animation-delay:1.02s" x="520" y="265.8">        .....::::::::::::::::...::::........</text>
+<text class="fd" style="--o:0.7;animation-delay:1.06s" x="520" y="278.4">          ....::............................</text>
+<text class="fd" style="--o:0.7;animation-delay:1.10s" x="520" y="291.0">            .....               ........</text>
+<text class="fd" style="--o:0.7;animation-delay:1.14s" x="520" y="303.6"></text>
+</g>
+<rect class="scan" x="460" y="0" width="60" height="330" fill="url(#g)"/>
+</g>
+<g class="r" style="animation-delay:.1s"><svg x="40" y="36" width="26" height="22.5" viewBox="0 0 676 586">
+<path d="M590.379 149.917C572.584 181.226 539.328 200.549 503.315 200.504L388.66 200.361C352.879 200.316 319.8 219.392 301.918 250.384L143.336 525.231C124.067 558.626 75.8486 558.569 56.66 525.127L13.2645 449.5C-4.48713 418.563 -4.41688 380.513 13.4489 349.642L71.1599 249.92C89.0393 219.025 89.095 180.943 71.3061 149.996L28.1498 74.9176C8.98917 41.5844 33.0507 0 71.4985 0H589.656C627.996 0 652.07 41.3741 633.126 74.7063L590.379 149.917Z" fill="url(#paint0_linear_1412_718)"/>
+<path d="M661.701 334.948C679.685 365.92 679.732 404.145 661.825 435.161L603.696 535.843C585.832 566.783 552.82 585.843 517.093 585.843H401.896C366.039 585.843 332.927 566.646 315.112 535.528L272.266 460.689C253.183 427.356 277.249 385.847 315.658 385.847H402.185C437.855 385.847 470.823 366.848 488.708 335.986L532.201 260.931C551.454 227.706 599.42 227.686 618.702 260.893L661.701 334.948Z" fill="url(#paint1_linear_1412_718)"/>
+<defs>
+<linearGradient id="paint0_linear_1412_718" x1="396" y1="353" x2="33.0001" y2="20.9999" gradientUnits="userSpaceOnUse">
+<stop stop-color="#4BFFB2"/>
+<stop offset="1" stop-color="#2A8C62"/>
+</linearGradient>
+<linearGradient id="paint1_linear_1412_718" x1="651.5" y1="313.5" x2="310.5" y2="529" gradientUnits="userSpaceOnUse">
+<stop stop-color="#2A8C62"/>
+<stop offset="1" stop-color="#4BFFB2"/>
+</linearGradient>
+</defs>
+</svg></g>
+<text class="r" style="animation-delay:.2s" x="78" y="55" font-size="18" font-weight="700"><tspan class="f">tiberiu</tspan><tspan class="m">@</tspan><tspan class="a">gabriel</tspan></text>
+<text class="r m" style="animation-delay:.3s" x="40" y="84" font-size="14">---------------</text>
+<text class="r" style="animation-delay:0.45s" x="40" y="112" font-size="14"><tspan class="a" font-weight="700">Role</tspan><tspan class="m">: </tspan><tspan class="f">Full-stack developer</tspan></text>
+<text class="r" style="animation-delay:0.55s" x="40" y="136" font-size="14"><tspan class="a" font-weight="700">Stack</tspan><tspan class="m">: </tspan><tspan class="f">Next.js, React, Astro, WordPress</tspan></text>
+<text class="r" style="animation-delay:0.65s" x="40" y="160" font-size="14"><tspan class="a" font-weight="700">Data</tspan><tspan class="m">: </tspan><tspan class="f">PostgreSQL, Supabase, Prisma</tspan></text>
+<text class="r" style="animation-delay:0.75s" x="40" y="184" font-size="14"><tspan class="a" font-weight="700">AI</tspan><tspan class="m">: </tspan><tspan class="f">Claude, my development partner</tspan></text>
+<text class="r" style="animation-delay:0.85s" x="40" y="208" font-size="14"><tspan class="a" font-weight="700">Builds</tspan><tspan class="m">: </tspan><tspan class="f">Web apps, SaaS, stores, automation</tspan></text>
+<text class="r" style="animation-delay:0.95s" x="40" y="232" font-size="14"><tspan class="a" font-weight="700">Uptime</tspan><tspan class="m">: </tspan><tspan class="f">10+ years, 30+ projects shipped</tspan></text>
+<text class="r" style="animation-delay:1.05s" x="40" y="256" font-size="14"><tspan class="a" font-weight="700">Based</tspan><tspan class="m">: </tspan><tspan class="f">Romania, working remote</tspan></text>
+<text class="r m" style="animation-delay:1.35s" x="40" y="296" font-size="14"><tspan class="a">$</tspan> open tiberiugabriel.com<tspan class="cur a"> _</tspan></text>
+</svg>
