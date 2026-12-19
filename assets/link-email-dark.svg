@@ -305,15 +305,17 @@ text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-spac
 <text x="276" y="94.5">                       ...        .....</text>
 </g>
 </g>
-<g class="r f" font-size="6" font-weight="700" style="animation-delay:.3s">
-<text x="276" y="22.5">                            +++++++++++++</text>
-<text x="276" y="28.5">                           #@@#########@@#</text>
-<text x="276" y="34.5">                           #@@@#     #@@@#</text>
-<text x="276" y="40.5">                           #@ +@@#+#@@+ @#</text>
-<text x="276" y="46.5">                           #@    #@#    @#</text>
-<text x="276" y="52.5">                           #@           @#</text>
-<text x="276" y="58.5">                           #@###########@#</text>
-<text x="276" y="64.5">                            +++++++++++++</text>
+<g class="r f" font-size="4.2" font-weight="700" style="animation-delay:.3s">
+<text x="368.0" y="25.8">  .+################+.</text>
+<text x="368.0" y="30.0">  %@#++++++++++++++*@@</text>
+<text x="368.0" y="34.2">  @@@*:          :*@@@.</text>
+<text x="368.0" y="38.4">  @@-#@@*:    :*@@#-@@</text>
+<text x="368.0" y="42.6">  @@   =%@@++%@%=   @@</text>
+<text x="368.0" y="46.8">  @@     .+%%+.     @@</text>
+<text x="368.0" y="51.0">  @@                @@</text>
+<text x="368.0" y="55.2">  @@                %@.</text>
+<text x="368.0" y="59.4">  %@++++++++++++++++@@</text>
+<text x="368.0" y="63.6">  .+################+.</text>
 </g>
 </g>
 <text class="r a" style="animation-delay:.1s" x="28" y="36" font-size="12" font-weight="700">~/mail</text>

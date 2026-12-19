@@ -8,7 +8,7 @@ GitHub renders SVG through <img>: CSS animations work, scripts do not.
 import hashlib
 import math
 
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter
 import re
 import random
 from pathlib import Path
@@ -135,6 +135,10 @@ CARD_FIELD_X = 270  # field start, from the card's left edge
 CARD_FONT = 6
 CARD_CW, CARD_CH = CARD_FONT * 0.6, CARD_FONT * 1.0
 ICON_PX = 60  # icon box, in pixels
+# The icon gets its own, finer glyph grid: more cells means smoother curves.
+ICON_FONT = 4.2
+ICON_CW, ICON_CH = ICON_FONT * 0.6, ICON_FONT * 1.0
+ICON_RAMP = " .:-=+*#%@"
 
 # Icons drawn with PIL in Lucide's 24-unit grid, then sampled into glyphs.
 ICON_SCALE = 20
@@ -144,7 +148,7 @@ def _icon_image(name: str) -> Image.Image:
     k = ICON_SCALE
     img = Image.new("L", (24 * k, 24 * k), 0)
     d = ImageDraw.Draw(img)
-    sw = int(2.4 * k)
+    sw = int(2.0 * k)
 
     def box(x0, y0, x1, y1):
         return [x0 * k, y0 * k, x1 * k, y1 * k]
@@ -171,17 +175,24 @@ def _icon_image(name: str) -> Image.Image:
     return img
 
 
-def icon_cells(name: str, cols: int, rows: int) -> dict:
-    """Coverage of the icon per glyph cell: {(col, row): 0..1}."""
-    img = _icon_image(name).resize((cols * 4, rows * 4), Image.BOX)
-    cells = {}
+def icon_glyphs(name: str, cols: int, rows: int) -> list[str]:
+    """The icon as rows of glyphs, the ramp following the anti-aliased coverage."""
+    img = _icon_image(name).resize((cols, rows), Image.LANCZOS)
+    out = []
     for y in range(rows):
+        line = ""
         for x in range(cols):
-            total = sum(img.getpixel((x * 4 + i, y * 4 + j)) for i in range(4) for j in range(4))
-            cover = total / (16 * 255)
-            if cover > 0.18:
-                cells[(x, y)] = cover
-    return cells
+            v = img.getpixel((x, y)) / 255
+            line += ICON_RAMP[min(len(ICON_RAMP) - 1, int(v * len(ICON_RAMP)))] if v > 0.06 else " "
+        out.append(line.rstrip())
+    return out
+
+
+def icon_halo(name: str, cols: int, rows: int) -> set:
+    """Field cells (relative to the icon box) that stay empty around the icon."""
+    img = _icon_image(name).filter(ImageFilter.MaxFilter(3)).resize((cols, rows), Image.BOX)
+    img = img.filter(ImageFilter.MaxFilter(3))
+    return {(x, y) for y in range(rows) for x in range(cols) if img.getpixel((x, y)) > 20}
 
 
 def ripples(cx: float, cy: float):
@@ -225,13 +236,13 @@ def build_link(theme: str, label: str, value: str, side: str, icon_name: str, wa
     cols = math.ceil((ox + CARD_W - fx) / CARD_CW) + 1
     n = math.ceil(CARD_H / CARD_CH) + 1
 
-    # Icon box in fine cells, right-aligned and centred vertically.
+    # Icon box: right-aligned, centred vertically.
+    ix = ox + CARD_W - 22 - ICON_PX
+    iy = (CARD_H - ICON_PX) / 2
+    # Field cells covered by the box, and the empty halo inside it.
+    ic0, ir0 = round((ix - fx) / CARD_CW), round(iy / CARD_CH)
     icols, irows = round(ICON_PX / CARD_CW), round(ICON_PX / CARD_CH)
-    ic0 = round((ox + CARD_W - 22 - ICON_PX - fx) / CARD_CW)
-    ir0 = round((CARD_H - ICON_PX) / 2 / CARD_CH)
-    shape = {(ic0 + x, ir0 + y): v for (x, y), v in icon_cells(icon_name, icols, irows).items()}
-    # One empty cell around every icon cell keeps the outline clean.
-    halo = {(x + dx, y + dy) for (x, y) in shape for dx in (-1, 0, 1) for dy in (-1, 0, 1)}
+    halo = {(ic0 + x, ir0 + y) for (x, y) in icon_halo(icon_name, icols, irows)}
 
     # Wave patterns are tuned on the header grid; scale the fine cells back
     # to it so the waves keep their physical size.
@@ -244,18 +255,12 @@ def build_link(theme: str, label: str, value: str, side: str, icon_name: str, wa
             return 0.0
         return base(x * kx, y * ky, phase, noise)
 
-    # The icon itself: bright glyphs in the foreground colour, static.
-    icon_rows = []
-    for y in range(n):
-        line = "".join(
-            ("@" if shape[(x, y)] > 0.7 else "#" if shape[(x, y)] > 0.42 else "+") if (x, y) in shape else " "
-            for x in range(cols)
-        )
-        icon_rows.append(line.rstrip())
-    icon_svg = [f'<g class="r f" font-size="{CARD_FONT}" font-weight="700" style="animation-delay:.3s">']
-    for i, row in enumerate(icon_rows):
+    # The icon itself, on its finer grid, in the foreground colour.
+    gcols, grows = round(ICON_PX / ICON_CW), round(ICON_PX / ICON_CH)
+    icon_svg = [f'<g class="r f" font-size="{ICON_FONT}" font-weight="700" style="animation-delay:.3s">']
+    for i, row in enumerate(icon_glyphs(icon_name, gcols, grows)):
         if row.strip():
-            icon_svg.append(f'<text x="{fx}" y="{CARD_CH * 0.75 + i * CARD_CH:.1f}">{escape(row)}</text>')
+            icon_svg.append(f'<text x="{ix:.1f}" y="{iy + ICON_CH * 0.8 + i * ICON_CH:.1f}">{escape(row)}</text>')
     icon_svg.append("</g>")
 
     o = [
