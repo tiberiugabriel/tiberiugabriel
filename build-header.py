@@ -7,6 +7,8 @@ GitHub renders SVG through <img>: CSS animations work, scripts do not.
 
 import hashlib
 import math
+
+from PIL import Image, ImageDraw
 import re
 import random
 from pathlib import Path
@@ -43,7 +45,16 @@ FIELD_COLS = math.ceil((W - FIELD_X) / CELL_W) + 1
 FIELD_ROWS = math.ceil(H / CELL_H) + 1
 
 
-def field_rows(cols: int = 0, rows_n: int = 0, seed: int = 7, fade: int = 18, phase: float = 0.0) -> list[str]:
+def diagonal(x: float, y: float, phase: float, noise) -> float:
+    """Signal bands sliding diagonally, as on the site hero."""
+    warp = 3.2 * noise(x / 9, y / 6)
+    band = 0.5 + 0.5 * math.sin(x * 0.16 - y * 0.42 + warp + phase)
+    return band**1.6 * (0.55 + 0.45 * noise(x / 4, y / 3))
+
+
+def field_rows(
+    cols: int = 0, rows_n: int = 0, seed: int = 7, fade: int = 18, phase: float = 0.0, pattern=None
+) -> list[str]:
     cols, rows_n = cols or FIELD_COLS, rows_n or FIELD_ROWS
     rnd = random.Random(seed)
     grid = [[rnd.random() for _ in range(12)] for _ in range(12)]
@@ -60,9 +71,7 @@ def field_rows(cols: int = 0, rows_n: int = 0, seed: int = 7, fade: int = 18, ph
     for y in range(rows_n):
         line = ""
         for x in range(cols):
-            warp = 3.2 * noise(x / 9, y / 6)
-            band = 0.5 + 0.5 * math.sin(x * 0.16 - y * 0.42 + warp + phase)
-            v = band**1.6 * (0.55 + 0.45 * noise(x / 4, y / 3))
+            v = (pattern or diagonal)(x, y, phase, noise)
             # Fade toward the text side only.
             t = min(1.0, x / fade)
             v *= t * t * (3 - 2 * t)
@@ -92,10 +101,8 @@ text{{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-spa
 </style>"""
 
 
-def defs(c: dict, w: float, h: float) -> str:
-    return (
-        f'<defs><clipPath id="card"><rect width="{w}" height="{h}" rx="14"/></clipPath></defs>'
-    )
+def defs(c: dict, w: float, h: float, x: float = 0) -> str:
+    return f'<defs><clipPath id="card"><rect x="{x}" width="{w}" height="{h}" rx="14"/></clipPath></defs>'
 
 
 # Waves: the field is drawn as WAVE_FRAMES frames, each with the bands
@@ -104,44 +111,164 @@ def defs(c: dict, w: float, h: float) -> str:
 WAVE_FRAMES, WAVE_S = 16, 4
 
 
-def field(theme: str, x0: float, make_rows, delay: float = 0.3) -> list[str]:
+def field(theme: str, x0: float, make_rows, delay: float = 0.3, font: float = 12, cell_h: float = CELL_H) -> list[str]:
     opacity = 0.55 if theme == "dark" else 0.7
-    out = [f'<g class="a fd" font-size="12" style="--o:{opacity};animation-delay:{delay}s">']
+    out = [f'<g class="a fd" font-size="{font}" style="--o:{opacity};animation-delay:{delay}s">']
     for k in range(WAVE_FRAMES):
         rows = make_rows(2 * math.pi * k / WAVE_FRAMES)
         lag = -k * WAVE_S / WAVE_FRAMES
         out.append(f'<g class="fr fr{k}" style="animation-delay:{lag:.2f}s">')
         for i, row in enumerate(rows):
-            out.append(f'<text x="{x0}" y="{CELL_H * 0.75 + i * CELL_H:.1f}">{escape(row)}</text>')
+            out.append(f'<text x="{x0}" y="{cell_h * 0.75 + i * cell_h:.1f}">{escape(row)}</text>')
         out.append("</g>")
     out.append("</g>")
     return out
 
 
-# Link cards under the header: same card, same field, one per channel.
+# Link cards under the header. Two cards side by side are exactly as wide
+# as the header: each SVG is half the header (W / 2) and carries the gap
+# on its inner side, so the README places them with no space between.
+CARD_SVG_W, CARD_H, CARD_GAP = W // 2, 88, 6
+CARD_W = CARD_SVG_W - CARD_GAP
+CARD_FIELD_X = 270  # field start, from the card's left edge
+# Cards use a finer grid than the header, so the icons read in glyphs.
+CARD_FONT = 6
+CARD_CW, CARD_CH = CARD_FONT * 0.6, CARD_FONT * 1.0
+ICON_PX = 60  # icon box, in pixels
+
+# Icons drawn with PIL in Lucide's 24-unit grid, then sampled into glyphs.
+ICON_SCALE = 20
+
+
+def _icon_image(name: str) -> Image.Image:
+    k = ICON_SCALE
+    img = Image.new("L", (24 * k, 24 * k), 0)
+    d = ImageDraw.Draw(img)
+    sw = int(2.4 * k)
+
+    def box(x0, y0, x1, y1):
+        return [x0 * k, y0 * k, x1 * k, y1 * k]
+
+    if name == "globe":
+        d.ellipse(box(2, 2, 22, 22), outline=255, width=sw)
+        d.ellipse(box(7.6, 2, 16.4, 22), outline=255, width=sw)
+        d.line(box(2, 12, 22, 12), fill=255, width=sw)
+    elif name == "instagram":
+        d.rounded_rectangle(box(2, 2, 22, 22), radius=5.5 * k, outline=255, width=sw)
+        d.ellipse(box(7.6, 7.6, 16.4, 16.4), outline=255, width=sw)
+        d.ellipse(box(16.2, 5.2, 18.8, 7.8), fill=255)
+    elif name == "linkedin":
+        d.rectangle(box(2, 9, 6.4, 22), fill=255)
+        d.ellipse(box(1.8, 1.8, 6.6, 6.6), fill=255)
+        d.rectangle(box(9.6, 9, 14, 22), fill=255)
+        d.pieslice(box(9.6, 8.6, 22.2, 21), 180, 360, fill=255)
+        d.pieslice(box(14, 12.6, 17.8, 16.4), 180, 360, fill=0)
+        d.rectangle(box(14, 14.5, 17.8, 22), fill=0)
+        d.rectangle(box(17.8, 14.5, 22.2, 22), fill=255)
+    elif name == "mail":
+        d.rounded_rectangle(box(2, 4, 22, 20), radius=2.4 * k, outline=255, width=sw)
+        d.line([2.8 * k, 6.8 * k, 12 * k, 12.6 * k, 21.2 * k, 6.8 * k], fill=255, width=sw, joint="curve")
+    return img
+
+
+def icon_cells(name: str, cols: int, rows: int) -> dict:
+    """Coverage of the icon per glyph cell: {(col, row): 0..1}."""
+    img = _icon_image(name).resize((cols * 4, rows * 4), Image.BOX)
+    cells = {}
+    for y in range(rows):
+        for x in range(cols):
+            total = sum(img.getpixel((x * 4 + i, y * 4 + j)) for i in range(4) for j in range(4))
+            cover = total / (16 * 255)
+            if cover > 0.18:
+                cells[(x, y)] = cover
+    return cells
+
+
+def ripples(cx: float, cy: float):
+    """Rings that grow out from the icon."""
+
+    def p(x, y, phase, noise):
+        r = math.hypot((x - cx) * CELL_W, (y - cy) * CELL_H) / CELL_H
+        return (0.5 + 0.5 * math.sin(r * 1.5 - phase)) ** 2 * (0.6 + 0.4 * noise(x / 3, y / 3))
+
+    return p
+
+
+def rising(x, y, phase, noise):
+    """Columns that drift upward, each at its own offset."""
+    return (0.5 + 0.5 * math.sin(y * 0.9 + phase + 6 * noise(x / 1.6, 3.5))) ** 2.2
+
+
+def signal(cy: float):
+    """An oscilloscope trace that runs to the right."""
+
+    def p(x, y, phase, noise):
+        trace = cy + 2.0 * math.sin(x * 0.42 - phase) + 0.7 * math.sin(x * 1.1 - 2 * phase)
+        return max(0.0, 1 - abs(y - trace) / 1.4) ** 1.4 + 0.15 * noise(x / 3, y / 2)
+
+    return p
+
+
+# slug, label, value, side (left/right column), icon, wave pattern
 LINKS = [
-    ("website", "~/web", "tiberiugabriel.com", 11),
-    ("instagram", "~/instagram", "@tiberiugabriel", 23),
-    ("linkedin", "~/linkedin", "in/tiberiugabriel", 37),
-    ("email", "~/mail", "contact@tiberiugabriel.com", 51),
+    ("website", "~/web", "tiberiugabriel.com", "left", "globe", "diagonal"),
+    ("instagram", "~/instagram", "@tiberiugabriel", "right", "instagram", "ripples"),
+    ("linkedin", "~/linkedin", "in/tiberiugabriel", "left", "linkedin", "rising"),
+    ("email", "~/mail", "contact@tiberiugabriel.com", "right", "mail", "signal"),
 ]
-CARD_W, CARD_H, CARD_FIELD_X = 440, 84, 300
 
 
-def build_link(theme: str, label: str, value: str, seed: int) -> str:
+def build_link(theme: str, label: str, value: str, side: str, icon_name: str, wave: str) -> str:
     c = THEMES[theme]
-    cols = math.ceil((CARD_W - CARD_FIELD_X) / CELL_W) + 1
-    n = math.ceil(CARD_H / CELL_H) + 1
+    ox = 0 if side == "left" else CARD_GAP
+    fx = ox + CARD_FIELD_X
+    cols = math.ceil((ox + CARD_W - fx) / CARD_CW) + 1
+    n = math.ceil(CARD_H / CARD_CH) + 1
+
+    # Icon box in fine cells, right-aligned and centred vertically.
+    icols, irows = round(ICON_PX / CARD_CW), round(ICON_PX / CARD_CH)
+    ic0 = round((ox + CARD_W - 22 - ICON_PX - fx) / CARD_CW)
+    ir0 = round((CARD_H - ICON_PX) / 2 / CARD_CH)
+    shape = {(ic0 + x, ir0 + y): v for (x, y), v in icon_cells(icon_name, icols, irows).items()}
+    # One empty cell around every icon cell keeps the outline clean.
+    halo = {(x + dx, y + dy) for (x, y) in shape for dx in (-1, 0, 1) for dy in (-1, 0, 1)}
+
+    # Wave patterns are tuned on the header grid; scale the fine cells back
+    # to it so the waves keep their physical size.
+    kx, ky = CARD_CW / CELL_W, CARD_CH / CELL_H
+    cx, cy = (ic0 + icols / 2) * kx, (ir0 + irows / 2) * ky
+    base = {"diagonal": diagonal, "ripples": ripples(cx, cy), "rising": rising, "signal": signal(cy)}[wave]
+
+    def pattern(x, y, phase, noise):
+        if (x, y) in halo:
+            return 0.0
+        return base(x * kx, y * ky, phase, noise)
+
+    # The icon itself: bright glyphs in the foreground colour, static.
+    icon_rows = []
+    for y in range(n):
+        line = "".join(
+            ("@" if shape[(x, y)] > 0.7 else "#" if shape[(x, y)] > 0.42 else "+") if (x, y) in shape else " "
+            for x in range(cols)
+        )
+        icon_rows.append(line.rstrip())
+    icon_svg = [f'<g class="r f" font-size="{CARD_FONT}" font-weight="700" style="animation-delay:.3s">']
+    for i, row in enumerate(icon_rows):
+        if row.strip():
+            icon_svg.append(f'<text x="{fx}" y="{CARD_CH * 0.75 + i * CARD_CH:.1f}">{escape(row)}</text>')
+    icon_svg.append("</g>")
+
     o = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{CARD_W}" height="{CARD_H}" viewBox="0 0 {CARD_W} {CARD_H}" role="img" aria-label="{escape(value)}">',
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{CARD_SVG_W}" height="{CARD_H}" viewBox="0 0 {CARD_SVG_W} {CARD_H}" role="img" aria-label="{escape(value)}">',
         style(c),
-        defs(c, CARD_W, CARD_H),
-        f'<rect width="{CARD_W}" height="{CARD_H}" rx="14" fill="{c["bg"]}" stroke="{c["border"]}"/>',
+        defs(c, CARD_W, CARD_H, ox),
+        f'<rect x="{ox + 0.5}" y=".5" width="{CARD_W - 1}" height="{CARD_H - 1}" rx="14" fill="{c["bg"]}" stroke="{c["border"]}"/>',
         '<g clip-path="url(#card)">',
-        *field(theme, CARD_FIELD_X, lambda ph: field_rows(cols, n, seed, 12, ph), 0.2),
+        *field(theme, fx, lambda ph: field_rows(cols, n, 11, 14, ph, pattern), 0.2, CARD_FONT, CARD_CH),
+        *icon_svg,
         "</g>",
-        f'<text class="r a" style="animation-delay:.1s" x="22" y="34" font-size="12" font-weight="700">{escape(label)}</text>',
-        f'<text class="r f" style="animation-delay:.2s" x="22" y="58" font-size="15" font-weight="700">{escape(value)}'
+        f'<text class="r a" style="animation-delay:.1s" x="{ox + 22}" y="36" font-size="12" font-weight="700">{escape(label)}</text>',
+        f'<text class="r f" style="animation-delay:.2s" x="{ox + 22}" y="60" font-size="15" font-weight="700">{escape(value)}'
         f'<tspan class="a"> -&gt;</tspan></text>',
         "</svg>",
     ]
@@ -193,8 +320,8 @@ if __name__ == "__main__":
     out.mkdir(exist_ok=True)
     for name in THEMES:
         (out / f"header-{name}.svg").write_text(build(name))
-        for slug, label, value, seed in LINKS:
-            (out / f"link-{slug}-{name}.svg").write_text(build_link(name, label, value, seed))
+        for slug, *rest in LINKS:
+            (out / f"link-{slug}-{name}.svg").write_text(build_link(name, *rest))
     # GitHub and browsers cache images by URL: stamp each asset URL in the
     # README with a content hash so a rebuilt SVG shows up right away.
     readme = HERE / "README.md"

@@ -12,7 +12,7 @@ text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-spac
 @keyframes blink{50%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.r{animation:none;opacity:1}.fd{animation:none;opacity:var(--o)}.fr,.cur{animation:none}.fr0{opacity:1}}
 </style>
-<defs><clipPath id="card"><rect width="900" height="330" rx="14"/></clipPath></defs>
+<defs><clipPath id="card"><rect x="0" width="900" height="330" rx="14"/></clipPath></defs>
 <rect width="900" height="330" rx="14" fill="#131413" stroke="#262826"/>
 <g clip-path="url(#card)">
 <g class="a fd" font-size="12" style="--o:0.55;animation-delay:0.3s">
