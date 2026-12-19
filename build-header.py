@@ -32,9 +32,13 @@ W, H = 900, 330
 PAD = 40
 GLYPHS = " .:-=+*#"
 
-# Dither field on the right half: smooth value noise, sparse at the edges.
-FIELD_X, FIELD_COLS, FIELD_ROWS = 520, 44, 22
-CELL_W, CELL_H = 7.8, 12.6
+# Dither field on the right: the same flowing bands as the hero on
+# tiberiugabriel.com. It bleeds off the top, bottom and right edges and
+# fades out only toward the text on the left.
+CELL_W, CELL_H = 7.22, 12.0
+FIELD_X = 430
+FIELD_COLS = math.ceil((W - FIELD_X) / CELL_W) + 1
+FIELD_ROWS = math.ceil(H / CELL_H) + 1
 
 
 def field_rows() -> list[str]:
@@ -53,10 +57,12 @@ def field_rows() -> list[str]:
     for y in range(FIELD_ROWS):
         line = ""
         for x in range(FIELD_COLS):
-            v = 0.65 * noise(x / 7, y / 5) + 0.35 * noise(x / 3, y / 2.5)
-            # Fade out toward the left edge (text side) and the top and bottom.
-            edge = min(1, x / 14) * math.sin(math.pi * (y + 0.5) / FIELD_ROWS)
-            v = v * edge
+            warp = 3.2 * noise(x / 9, y / 6)
+            band = 0.5 + 0.5 * math.sin(x * 0.16 - y * 0.42 + warp)
+            v = band**1.6 * (0.55 + 0.45 * noise(x / 4, y / 3))
+            # Fade toward the text side only.
+            t = min(1.0, x / 18)
+            v *= t * t * (3 - 2 * t)
             line += GLYPHS[min(len(GLYPHS) - 1, int(v * len(GLYPHS) * 1.15))]
         rows.append(line.rstrip())
     return rows
@@ -93,7 +99,7 @@ text{{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-spa
     ]
 
     # Field: denser glyphs get more opacity, so the noise reads as depth.
-    top = (H - FIELD_ROWS * CELL_H) / 2 + CELL_H
+    top = CELL_H * 0.75
     o.append(f'<g class="a" font-size="12">')
     for i, row in enumerate(field_rows()):
         o.append(
