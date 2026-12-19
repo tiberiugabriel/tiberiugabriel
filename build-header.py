@@ -5,6 +5,7 @@ Writes assets/header-dark.svg and assets/header-light.svg next to this file.
 GitHub renders SVG through <img>: CSS animations work, scripts do not.
 """
 
+import base64
 import hashlib
 import math
 
@@ -16,6 +17,9 @@ from xml.sax.saxutils import escape
 
 HERE = Path(__file__).parent
 ICON = (HERE / "assets/tg-icon.svg").read_text()
+# Unbounded (OFL), the site's display face, subset to the letters of the
+# name. Embedded as a data URI: GitHub's image proxy loads nothing else.
+NAME_FONT = base64.b64encode((HERE / "assets/unbounded-name.woff2").read_bytes()).decode()
 
 THEMES = {
     "dark": dict(bg="#131413", fg="#f1e9d6", muted="#8a8f98", accent="#3ccb8e", border="#262826"),
@@ -87,6 +91,8 @@ def icon(x: float, y: float, size: float) -> str:
 
 def style(c: dict) -> str:
     return f"""<style>
+@font-face{{font-family:Unbounded;font-weight:200 900;src:url(data:font/woff2;base64,{NAME_FONT}) format("woff2")}}
+.name{{font-family:Unbounded,ui-sans-serif,system-ui,sans-serif}}
 text{{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre}}
 .a{{fill:{c['accent']}}} .f{{fill:{c['fg']}}} .m{{fill:{c['muted']}}}
 .r{{opacity:0;animation:in .5s ease-out forwards}}
@@ -294,11 +300,11 @@ def build(theme: str) -> str:
     o.extend(field(theme, FIELD_X, lambda ph: field_rows(phase=ph)))
     o.append("</g>")
 
-    # Title row: small mark, then the handle.
+    # Title row: small mark, then the wordmark as on the site header.
     o.append(f'<g class="r" style="animation-delay:.1s">{icon(PAD, PAD - 4, 26)}</g>')
     o.append(
-        f'<text class="r" style="animation-delay:.2s" x="{PAD + 38}" y="{PAD + 15}" font-size="18" font-weight="700">'
-        f'<tspan class="f">tiberiu</tspan><tspan> </tspan><tspan class="a">gabriel</tspan></text>'
+        f'<text class="r name f" style="animation-delay:.2s" x="{PAD + 38}" y="{PAD + 16}" font-size="20" '
+        f'font-weight="600" letter-spacing="-0.4">TIBERIU GABRIEL</text>'
     )
     o.append(f'<text class="r m" style="animation-delay:.3s" x="{PAD}" y="{PAD + 44}" font-size="14">{"-" * 15}</text>')
 
