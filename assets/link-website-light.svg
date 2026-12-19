@@ -1,0 +1,183 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="84" viewBox="0 0 440 84" role="img" aria-label="tiberiugabriel.com">
+<style>
+text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre}
+.a{fill:#1f9d68} .f{fill:#131413} .m{fill:#5d626b}
+.r{opacity:0;animation:in .5s ease-out forwards}
+.fd{opacity:0;animation:fd 1.2s ease-out forwards}
+.fr{opacity:0;animation:fr 4s linear infinite}
+.cur{animation:blink 1s steps(1) infinite}
+@keyframes in{from{opacity:0;transform:translateX(-6px)}to{opacity:1;transform:none}}
+@keyframes fd{to{opacity:var(--o)}}
+@keyframes fr{0%,6.250%{opacity:1}6.251%,100%{opacity:0}}
+@keyframes blink{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.r{animation:none;opacity:1}.fd{animation:none;opacity:var(--o)}.fr,.cur{animation:none}.fr0{opacity:1}}
+</style>
+<defs><clipPath id="card"><rect width="440" height="84" rx="14"/></clipPath></defs>
+<rect width="440" height="84" rx="14" fill="#f7f5ef" stroke="#e2ded3"/>
+<g clip-path="url(#card)">
+<g class="a fd" font-size="12" style="--o:0.7;animation-delay:0.2s">
+<g class="fr fr0" style="animation-delay:0.00s">
+<text x="300" y="9.0">   ..:::::.        ..</text>
+<text x="300" y="21.0">   ..:----:.</text>
+<text x="300" y="33.0">   .:--===-:.</text>
+<text x="300" y="45.0">    .:==+==-:...</text>
+<text x="300" y="57.0">    .:-=++==---::..</text>
+<text x="300" y="69.0">     .:-==++++===--::</text>
+<text x="300" y="81.0">      .:-=+****++++=+</text>
+<text x="300" y="93.0">       :-=+*##******#</text>
+</g>
+<g class="fr fr1" style="animation-delay:-0.25s">
+<text x="300" y="9.0">    .....        .:::</text>
+<text x="300" y="21.0">   ..::::..        ..</text>
+<text x="300" y="33.0">   .::---:..</text>
+<text x="300" y="45.0">    :--=--:..</text>
+<text x="300" y="57.0">    .:-==--::...</text>
+<text x="300" y="69.0">     .:-====---::....</text>
+<text x="300" y="81.0">     .:--=++++===----</text>
+<text x="300" y="93.0">      .:=+**#***+++++</text>
+</g>
+<g class="fr fr2" style="animation-delay:-0.50s">
+<text x="300" y="9.0">                .:-==</text>
+<text x="300" y="21.0">    .....        .:::</text>
+<text x="300" y="33.0">   ..:::..</text>
+<text x="300" y="45.0">   .::--::.</text>
+<text x="300" y="57.0">    .:---::..</text>
+<text x="300" y="69.0">    .:----::::...</text>
+<text x="300" y="81.0">     .:---===--:::...</text>
+<text x="300" y="93.0">     .:-=++***++==---</text>
+</g>
+<g class="fr fr3" style="animation-delay:-0.75s">
+<text x="300" y="9.0">              .:-=++*</text>
+<text x="300" y="21.0">                .:-==</text>
+<text x="300" y="33.0">   .....         ..::</text>
+<text x="300" y="45.0">   .:::..</text>
+<text x="300" y="57.0">   .::::...</text>
+<text x="300" y="69.0">    .::::....</text>
+<text x="300" y="81.0">    .:::::::::...</text>
+<text x="300" y="93.0">     .:-==+++==--::::</text>
+</g>
+<g class="fr fr4" style="animation-delay:-1.00s">
+<text x="300" y="9.0">             .:-+**##</text>
+<text x="300" y="21.0">               :-=++*</text>
+<text x="300" y="33.0">    .           .:---</text>
+<text x="300" y="45.0">   ....           ...</text>
+<text x="300" y="57.0">   ..::.</text>
+<text x="300" y="69.0">    .::..</text>
+<text x="300" y="81.0">    .:::.....</text>
+<text x="300" y="93.0">    .:-------:::...</text>
+</g>
+<g class="fr fr5" style="animation-delay:-1.25s">
+<text x="300" y="9.0">            .:-+*####</text>
+<text x="300" y="21.0">             .:-+**##</text>
+<text x="300" y="33.0">               .-=+++</text>
+<text x="300" y="45.0">    ..          ..:::</text>
+<text x="300" y="57.0">   ....</text>
+<text x="300" y="69.0">    ....</text>
+<text x="300" y="81.0">    .::..</text>
+<text x="300" y="93.0">    .:--::::...</text>
+</g>
+<g class="fr fr6" style="animation-delay:-1.50s">
+<text x="300" y="9.0">           .:=+*##***</text>
+<text x="300" y="21.0">            .:-+*####</text>
+<text x="300" y="33.0">              :-+*###</text>
+<text x="300" y="45.0">               .:-===</text>
+<text x="300" y="57.0">    ..           ....</text>
+<text x="300" y="69.0">   ...</text>
+<text x="300" y="81.0">    ...</text>
+<text x="300" y="93.0">    .:::...</text>
+</g>
+<g class="fr fr7" style="animation-delay:-1.75s">
+<text x="300" y="9.0">         .:-=+*#**+++</text>
+<text x="300" y="21.0">           .:-+*#####</text>
+<text x="300" y="33.0">            .:-+*####</text>
+<text x="300" y="45.0">              .-=+***</text>
+<text x="300" y="57.0">               ..:---</text>
+<text x="300" y="69.0">    .              ..</text>
+<text x="300" y="81.0">    ..</text>
+<text x="300" y="93.0">    .:..</text>
+</g>
+<g class="fr fr8" style="animation-delay:-2.00s">
+<text x="300" y="9.0">       ..:-=+*#**+=--</text>
+<text x="300" y="21.0">         .::-+*###***</text>
+<text x="300" y="33.0">          ..:-+######</text>
+<text x="300" y="45.0">            .:-+*####</text>
+<text x="300" y="57.0">             ..:-=+++</text>
+<text x="300" y="69.0">                ..:::</text>
+<text x="300" y="81.0">    .              .</text>
+<text x="300" y="93.0">   ....</text>
+</g>
+<g class="fr fr9" style="animation-delay:-2.25s">
+<text x="300" y="9.0">      .:-=+**#*+=-:::</text>
+<text x="300" y="21.0">       ..:-=+*##*+===</text>
+<text x="300" y="33.0">        ..::-=*######</text>
+<text x="300" y="45.0">         ...:-+*#####</text>
+<text x="300" y="57.0">           ..:-=+*###</text>
+<text x="300" y="69.0">             ..::-===</text>
+<text x="300" y="81.0">                 ..::</text>
+<text x="300" y="93.0">   ...</text>
+</g>
+<g class="fr fr10" style="animation-delay:-2.50s">
+<text x="300" y="9.0">     .:-=+****+=:..</text>
+<text x="300" y="21.0">      .:-=++****+--::</text>
+<text x="300" y="33.0">       .:--==+####*++</text>
+<text x="300" y="45.0">        .::--=*######</text>
+<text x="300" y="57.0">         ..::-=*#####</text>
+<text x="300" y="69.0">          ...::-==+**</text>
+<text x="300" y="81.0">             ...::-==</text>
+<text x="300" y="93.0">                  ...</text>
+</g>
+<g class="fr fr11" style="animation-delay:-2.75s">
+<text x="300" y="9.0">     .:=**##*+-:.</text>
+<text x="300" y="21.0">     .:-=+****+=-:...</text>
+<text x="300" y="33.0">      .:-=+++**#*+=--</text>
+<text x="300" y="45.0">       .:-===+#######</text>
+<text x="300" y="57.0">        .:--==*######</text>
+<text x="300" y="69.0">         .::--=++*###</text>
+<text x="300" y="81.0">          ..:::--=+**</text>
+<text x="300" y="93.0">               ...:--</text>
+</g>
+<g class="fr fr12" style="animation-delay:-3.00s">
+<text x="300" y="9.0">    .:-+*##*+-:.</text>
+<text x="300" y="21.0">     .:=+*#*++=:..</text>
+<text x="300" y="33.0">     .:-=+*+++++=-::.</text>
+<text x="300" y="45.0">      .:-=++++*##*+++</text>
+<text x="300" y="57.0">       .:-==++#######</text>
+<text x="300" y="69.0">        .:-==++*#####</text>
+<text x="300" y="81.0">         .::--==++*##</text>
+<text x="300" y="93.0">           ...:::-===</text>
+</g>
+<g class="fr fr13" style="animation-delay:-3.25s">
+<text x="300" y="9.0">    .:=+***=-:.</text>
+<text x="300" y="21.0">    .:-+***+=-:.</text>
+<text x="300" y="33.0">     .-=+**++==-:..</text>
+<text x="300" y="45.0">     .:-++++++**+=---</text>
+<text x="300" y="57.0">      .:=++++**###***</text>
+<text x="300" y="69.0">       .:-=++**######</text>
+<text x="300" y="81.0">        .:-=+++***###</text>
+<text x="300" y="93.0">         ..:----==+**</text>
+</g>
+<g class="fr fr14" style="animation-delay:-3.50s">
+<text x="300" y="9.0">   ..:-=++=-.</text>
+<text x="300" y="21.0">    .:=+**+=-:.</text>
+<text x="300" y="33.0">    .:-+**+=--:..</text>
+<text x="300" y="45.0">     .-=+**+====-:...</text>
+<text x="300" y="57.0">      :-=+++++**++===</text>
+<text x="300" y="69.0">      .:-=+****#*****</text>
+<text x="300" y="81.0">       .:-=+*****####</text>
+<text x="300" y="93.0">        .:-==++++**##</text>
+</g>
+<g class="fr fr15" style="animation-delay:-3.75s">
+<text x="300" y="9.0">   ..:----:.</text>
+<text x="300" y="21.0">   ..:-=+==-.</text>
+<text x="300" y="33.0">    .:=+++=-:..</text>
+<text x="300" y="45.0">    .:-=+++=--::..</text>
+<text x="300" y="57.0">     .:=++++=====-:::</text>
+<text x="300" y="69.0">      .-=++*****++===</text>
+<text x="300" y="81.0">       :-=+*********#</text>
+<text x="300" y="93.0">       .:-=+******###</text>
+</g>
+</g>
+</g>
+<text class="r a" style="animation-delay:.1s" x="22" y="34" font-size="12" font-weight="700">~/web</text>
+<text class="r f" style="animation-delay:.2s" x="22" y="58" font-size="15" font-weight="700">tiberiugabriel.com<tspan class="a"> -&gt;</tspan></text>
+</svg>
